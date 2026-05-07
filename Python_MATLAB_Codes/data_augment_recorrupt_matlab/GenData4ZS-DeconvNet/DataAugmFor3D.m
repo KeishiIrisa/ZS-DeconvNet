@@ -1,6 +1,7 @@
 function DataAugmFor3D(DataPath,SavePath,SegX,SegZ)
 
-addpath(genpath('./XxUtils'));
+script_dir = fileparts(mfilename('fullpath'));
+addpath(genpath(fullfile(script_dir, '..', 'XxUtils')));
 if nargin < 4, SegZ = 13; end
 if nargin < 3, SegX = 64; end
 if nargin < 2, SavePath = '../your_augmented_datasets/';end
@@ -21,7 +22,8 @@ SegNum = 10000;
 Rot_flag = 1; % =0, no rotation, =1, random rotation
 
 save_training_path = [SavePath 'Zsize' num2str(SegZ) '_Xsize' num2str(SegX)];
-mkdir('../your_augmented_datasets');
+default_save_root = fullfile(script_dir, '..', 'your_augmented_datasets');
+if ~exist(default_save_root, 'dir'), mkdir(default_save_root); end
 if ~exist(SavePath, 'dir'), mkdir(SavePath); end
 if ~exist(save_training_path, 'dir'), mkdir(save_training_path); end
 input_path = [save_training_path filesep 'input'];

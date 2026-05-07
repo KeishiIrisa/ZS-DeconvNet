@@ -1,9 +1,5 @@
-cd 'C:\Users\Admin\Git\repo\ZS-DeconvNet\Python_MATLAB_Codes\data_augment_recorrupt_matlab';
-addpath(genpath('./XxUtils'));
-
-data_folder = 'F:/ZS-DeconvNet datasets/2D data/Lysosome/train_data'; % set data_folder to the folder you keep your raw data
-bg = 100; % background offset, used in re-corruption
-DataAugmFor2D(data_folder,bg);
-
-data_folder = 'F:/ZS-DeconvNet datasets/3D data/LLSM/Mitochondria';
-DataAugmFor3D(data_folder);
+script_dir = fileparts(mfilename('fullpath'));
+addpath(genpath(fullfile(script_dir, '..', 'XxUtils')));
+data_folder = '/Volumes/Public/DeepLearningData/151_KI_super-reso/datasets/exp1_mito/mito_ch3_raw_tiff';
+save_path = '/Volumes/Public/DeepLearningData/151_KI_super-reso/datasets/exp1_mito/data_dir/trainset/';
+DataAugmFor3D(data_folder, save_path);

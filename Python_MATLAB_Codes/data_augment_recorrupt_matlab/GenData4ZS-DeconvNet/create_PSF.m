@@ -1,12 +1,20 @@
-cd 'C:\Users\Admin\Git\repo\ZS-DeconvNet\Python_MATLAB_Codes\data_augment_recorrupt_matlab';
-addpath(genpath('./XxUtils'));
+script_dir = fileparts(mfilename('fullpath'));
+addpath(genpath(fullfile(script_dir, '..', 'XxUtils')));
 
-dxy = 92.6; % lateral sampling, in (nm)
-dz = 92.6; % axial sampling, in (nm)
-SizeXY = 27; % lateral pixel number of PSF
-SizeZ = 13; % axial pixel number of PSF
-lamd = 525; % emission wavelength, in (nm)
-NA = 1.1; % numerical aperture
-RI = 1.3; % refractive index
-FileName = './GenData4ZS-DeconvNet/SimulatedPSF.tif';
-XxPSFGenerator(dxy,dz,SizeXY,SizeZ,lamd,NA,RI,FileName);
+% Set only this path to your local dataset/model folder.
+data_dir = '/path/to/your/data_dir';
+
+dxy = 100;    % nm
+dz = 250;     % nm
+SizeXY = 31;  % odd
+SizeZ = 17;   % odd
+lamd = 572;   % nm
+NA = 1.15;
+RI = 1.333;
+
+if ~exist(data_dir, 'dir')
+    mkdir(data_dir);
+end
+FileName = fullfile(data_dir, 'SimulatedPSF_572nm_NA1p15_RI1p333_31x31x17.tif');
+
+XxPSFGenerator(dxy, dz, SizeXY, SizeZ, lamd, NA, RI, FileName);
